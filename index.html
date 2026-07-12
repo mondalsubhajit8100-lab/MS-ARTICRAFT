@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS ARTICRAFT</title>
+    <!-- Tailwind CSS & Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { 
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 font-sans transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100">
+
+    <!-- ⚡ LOADING SCREEN -->
+    <div id="loader" class="fixed inset-0 z-50 flex items-center justify-center bg-stone-100 dark:bg-slate-950 transition-opacity duration-500">
+        <div class="flex flex-col items-center">
+            <div class="w-12 h-12 border-4 border-rose-500 border-t-transparent rounded-full animate-spin"></div>
+            <p class="mt-4 font-serif text-xl tracking-widest text-rose-600 dark:text-rose-400">MS ARTICRAFT</p>
+        </div>
+    </div>
+ 
+    <!-- 📊 SCROLL PROGRESS BAR -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 z-50 transition-all duration-100" style="width: 0%"></div>
+
+    <!-- ✨ GLASSMORPHISM NAVBAR -->
+    <nav class="glass fixed top-4 left-1/2 -translate-x-1/2 w-[92%] max-w-7xl rounded-full z-40 px-6 py-3 flex items-center justify-between shadow-lg transition-all duration-300">
+        <a href="#home" class="font-serif text-xl md:text-2xl font-bold tracking-tight bg-gradient-to-r from-rose-600 to-amber-600 bg-clip-text text-transparent dark:from-BLACK-400 dark:to-GOLDEN-400">
+            MS ARTICRAFT
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center gap-6 font-medium text-sm text-slate-700 dark:text-slate-300">
+            <a href="#home" class="hover:text-rose-500 transition-colors">Home</a>
+            <a href="#shop" class="hover:text-rose-500 transition-colors">Shop</a>
+            <a href="#about" class="hover:text-rose-500 transition-colors">About</a>
+            <a href="#contact" class="hover:text-rose-500 transition-colors">Contact</a>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-3">
+            <!-- Search Icon & Box Trigger -->
+            <div class="relative flex items-center">
+                <input id="search-input" type="text" placeholder="Search gifts..." class="w-0 opacity-0 lg:focus:w-48 focus:w-36 px-3 py-1 text-sm rounded-full border border-slate-300 dark:border-slate-700 bg-white/50 dark:bg-slate-900/50 outline-none transition-all duration-300 focus:opacity-100 focus:mr-2">
+                <button onclick="toggleSearch()" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300">
+                    <i class="fas fa-search text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Dark Mode Toggle -->
+            <button id="dark-mode-toggle" class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300">
+                <i class="fas fa-moon text-lg dark:hidden"></i>
+                <i class="fas fa-sun text-lg hidden dark:block"></i>
+            </button>
+
+            <!-- Cart Status Button -->
+            <button class="relative p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300">
+                <i class="fas fa-shopping-bag text-lg"></i>
+                <span id="cart-count" class="absolute -top-1 -right-1 bg-rose-500 text-white text-xs w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+            </button>
+
+            <!-- Mobile Hamburger -->
+            <button id="menu-btn" class="lg:hidden p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-slate-600 dark:text-slate-300">
+                <i class="fas fa-bars text-lg"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Side Menu -->
+    <div id="mobile-menu" class="fixed inset-y-0 right-0 z-40 w-64 glass shadow-2xl p-6 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between lg:hidden">
+        <div class="mt-20 flex flex-col gap-5 text-lg font-medium">
+            <a href="#home" class="hover:text-rose-500 transition-colors" onclick="toggleMenu()">Home</a>
+            <a href="#shop" class="hover:text-rose-500 transition-colors" onclick="toggleMenu()">Shop</a>
+            <a href="#categories" class="hover:text-rose-500 transition-colors" onclick="toggleMenu()">Categories</a>
+            <a href="#about" class="hover:text-rose-500 transition-colors" onclick="toggleMenu()">About Us</a>
+            <a href="#contact" class="hover:text-rose-500 transition-colors" onclick="toggleMenu()">Contact Us</a>
+        </div>
+        <div class="border-t border-slate-200 dark:border-slate-800 pt-4 text-xs text-slate-500">
+            <p><i class="fas fa-envelope mr-2"></i>msartifacts204@gmail.com</p>
+        </div>
+    </div>
+
+    <!-- 🎁 PREMIUM HERO SECTION WITH AUTO SLIDER -->
+    <header id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
+        <!-- Background Slider -->
+        <div class="absolute inset-0 z-0">
+            <div class="slide absolute inset-0 opacity-100 transition-opacity duration-1000 bg-contain bg-center" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1602177719868-98d27643bf99?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')"></div>
+            <div class="slide absolute inset-0 opacity-0 transition-opacity duration-1000 bg-contain bg-center" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6)), url('https://i.pinimg.com/736x/46/19/6a/46196ad7c5debba59d0a2d025dd917d1.jpg')"></div>
+            <div class="slide absolute inset-0 opacity-0 transition-opacity duration-1000 bg-contain bg-center" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.6)), url('https://i.pinimg.com/736x/cf/c7/d3/cfc7d3711724faead4536eee0c185d54.jpg');"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mt-12 animate-fade-in-up">
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight drop-shadow-md mb-4">
+                MS Artifacts
+            </h1>
+            <p class="font-sans italic text-xl md:text-2xl font-light tracking-wide text-stone-200 drop-shadow-md mb-8">
+                Handcrafted Gifts Made with Love
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#shop" class="w-full sm:w-auto px-8 py-3.5 bg-white text-slate-900 rounded-full font-semibold hover:bg-rose-500 hover:text-white shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
+                    Explore Shop
+                </a>
+                <a href="https://wa.me/918902126286" target="_blank" class="w-full sm:w-auto px-8 py-3.5 bg-transparent border-2 border-white/80 text-white rounded-full font-semibold backdrop-blur-sm hover:bg-white/10 transition-all duration-300">
+                    Custom Orders <i class="fab fa-whatsapp ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 🏷️ CATEGORIES QUICK LINK SECTION -->
+    <section id="categories" class="py-16 bg-stone-100 dark:bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-center font-serif text-3xl font-bold mb-10">Our Specialties</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            
+                <div class="p-6 glass rounded-2xl text-center hover:scale-105 transition-transform cursor-pointer">
+                    <i class="fas fa text-3xl text-amber-500 mb-3"></i>
+                    <h3 class="font-semibold">Gift Boxes</h3>
+                </div>
+          </div>
+                <div class="p-6 glass rounded-2xl text-center hover:scale-105 transition-transform cursor-pointer">
+                    <i class="fas fa-envelope-open-text text-3xl text-pink-500 mb-3"></i>
+                    <h3 class="font-semibold">Love Letters</h3>
+                </div>
+                <div class="p-6 glass rounded-2xl text-center hover:scale-105 transition-transform cursor-pointer">
+                    <i class="fas fa-image text-3xl text-amber-500 mb-3"></i>
+                    <h3 class="font-semibold">Photo Frames</h3>
+                </div>
+                <div class="p-6 glass rounded-2xl text-center hover:scale-105 transition-transform cursor-pointer">
+                    <i class="fas fa-spa text-3xl text-red-500 mb-3"></i>
+                    <h3 class="font-semibold">Rose Boxes</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🛍️ PRODUCT GALLERY SECTION (LIVE SEARCH INTEGRATED) -->
+    <section id="shop" class="py-24 max-w-7xl mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
+            <div>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold">Premium Collection</h2>
+                <p class="text-slate-500 mt-1">Pick the perfect handcrafted memory</p>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Product 1 -->
+            <div class="product-card group glass rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between" data-title="luxury premium explosion gift box">
+                <div class="relative overflow-hidden aspect-square bg-stone-200">
+                    <img src="C:\Users\PC\Downloads\WhatsApp Image 2026-07-11 at 11.20.08 PM.jpeg" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 cursor-pointer" onclick="openLightbox(this.src)">
+                    <span class="absolute top-4 left-4 bg-rose-500 text-white text-xs px-3 py-1 rounded-full uppercase font-bold tracking-wider">Best Seller</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-serif text-xl font-bold mb-1">Luxury Gift Box</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Customized premium multilayered explosion box.</p>
+                    <div class="flex items-center justify-between mt-auto">
+                        <button onclick="addToCart()" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-rose-500"><i class="fas fa-cart-plus mr-2"></i>Add to Cart</button>
+                        <button onclick="openPopup('Luxury Gift Box', 'Premium multilyered handcrafted explosion box with custom spaces for 20+ photos and beautiful personal messages.', 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=600&auto=format&fit=crop')" class="px-5 py-2.5 bg-gradient-to-r from-rose-500 to-amber-500 text-white rounded-full text-xs font-bold shadow-md hover:opacity-90 transition-opacity">BUY NOW</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card group glass rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between" data-title="vintage handmade love letters roll">
+                <div class="relative overflow-hidden aspect-square bg-stone-200">
+                    <img src="C:\Users\PC\Downloads\WhatsApp Image 2026-07-11 at 11.20.00 PM.jpeg"w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 cursor-pointer" onclick="openLightbox(this.src)">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-serif text-xl font-bold mb-1">Vintage Love Letters</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Handcrafted calligraphy letters on burnt edge scroll paper.</p>
+                    <div class="flex items-center justify-between mt-auto">
+                        <button onclick="addToCart()" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-rose-500"><i class="fas fa-cart-plus mr-2"></i>Add to Cart</button>
+                        <button onclick="openPopup('Vintage Love Letters', 'Beautiful handcrafted modern-vintage typography letters packed elegantly inside premium wax-sealed tubes.', 'https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=600&auto=format&fit=crop')" class="px-5 py-2.5 bg-gradient-to-r from-rose-500 to-amber-500 text-white rounded-full text-xs font-bold shadow-md hover:opacity-90 transition-opacity">BUY NOW</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card group glass rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-between" data-title="infinite customized mosaic photo frame">
+                <div class="relative overflow-hidden aspect-square bg-stone-200">
+                    <img src= "C:\Users\PC\Downloads\WhatsApp Image 2026-07-11 at 11.20.00 PM (1).jpeg" onclick="openLightbox(this.src)">
+                    <span class="absolute top-4 left-4 bg-amber-500 text-white text-xs px-3 py-1 rounded-full uppercase font-bold tracking-wider">Premium</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="font-serif text-xl font-bold mb-1">Mosaic Photo Frame</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">High definition wood frames crafted with micro-mosaic images.</p>
+                    <div class="flex items-center justify-between mt-auto">
+                        <button onclick="addToCart()" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-rose-500"><i class="fas fa-cart-plus mr-2"></i>Add to Cart</button>
+                        <button onclick="openPopup(' customize Photo Frame', 'Beautiful premium quality wooden frame designed beautifully combining hundreds of miniature sweet memories.', 'https://images.unsplash.com/photo-1575550959106-5a7defe28b56?q=80&w=600&auto=format&fit=crop')" class="px-5 py-2.5 bg-gradient-to-r from-rose-500 to-amber-500 text-white rounded-full text-xs font-bold shadow-md hover:opacity-90 transition-opacity">BUY NOW</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ⭐ CUSTOMER REVIEWS SECTION -->
+    <section class="py-20 bg-stone-100 dark:bg-slate-900/40">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-center font-serif text-3xl font-bold mb-12">Loved by Customers</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-6 glass rounded-2xl shadow-sm">
+                    <div class="flex text-amber-500 mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="italic text-sm text-slate-600 dark:text-slate-400">"The gift box was breathtakingly beautiful! Absolute premium quality finish."</p>
+                    <h4 class="mt-4 font-bold text-xs uppercase tracking-wider">- Rahul Sharma</h4>
+                </div>
+                <div class="p-6 glass rounded-2xl shadow-sm">
+                    <div class="flex text-amber-500 mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="italic text-sm text-slate-600 dark:text-slate-400">"Highly impressed with the mosaic frame work. Fast response on customization via WhatsApp."</p>
+                    <h4 class="mt-4 font-bold text-xs uppercase tracking-wider">- Priya Das</h4>
+                </div>
+                <div class="p-6 glass rounded-2xl shadow-sm">
+                    <div class="flex text-amber-500 mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="italic text-sm text-slate-600 dark:text-slate-400">"Excellent service and neat craft. Highly recommended for love anniversary gifts!"</p>
+                    <h4 class="mt-4 font-bold text-xs uppercase tracking-wider">- Subhajit Paul</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ℹ️ ABOUT US SECTION -->
+    <section id="about" class="py-20 max-w-5xl mx-auto px-4 text-center">
+        <h2 class="font-serif text-3xl font-bold mb-6">About MS Artifacts</h2>
+        <p class="text-lg leading-relaxed text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
+            Welcome to MS Artifacts. We believe that gifts are not just items, but physical tokens of memories, appreciation, and absolute love. Every gift frame, love letters bundle, or premium box ordered here is handcrafted from scratch with immense care, premium materials, and absolute perfection. Let us help you put a gorgeous smile on your favorite person's face.
+        </p>
+    </section>
+
+    <!-- 📞 CONTACT SECTION -->
+    <section id="contact" class="py-20 bg-stone-100 dark:bg-slate-900/50">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="font-serif text-3xl font-bold mb-4">Connect With Us</h2>
+            <p class="text-slate-500 mb-10">Have custom requirements or need a bulk order? Reach out instantly.</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="tel:+918902126286" class="p-6 glass rounded-2xl block hover:border-rose-500 transition-all">
+                    <i class="fas fa-phone-alt text-2xl text-rose-500 mb-2"></i>
+                    <h3 class="font-bold text-sm mb-1">Call Us</h3>
+                    <p class="text-xs text-slate-500">8902126286 / 8100455136</p>
+                </a>
+                <a href="mailto:msartifacts204@gmail.com" class="p-6 glass rounded-2xl block hover:border-rose-500 transition-all">
+                    <i class="fas fa-envelope text-2xl text-rose-500 mb-2"></i>
+                    <h3 class="font-bold text-sm mb-1">Email Us</h3>
+                    <p class="text-xs text-slate-500">msartifacts204@gmail.com</p>
+                </a>
+                <a href="https://instagram.com/msartifacts" target="_blank" class="p-6 glass rounded-2xl block hover:border-rose-500 transition-all">
+                    <i class="fab fa-instagram text-2xl text-rose-500 mb-2"></i>
+                    <h3 class="font-bold text-sm mb-1">Follow Us</h3>
+                    <p class="text-xs text-slate-500">@msartifacts</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🦶 PREMIUM FOOTER -->
+    <footer class="bg-white text-slate-600 dark:bg-slate-950 dark:text-slate-400 border-t border-slate-200 dark:border-slate-900 py-12 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <h3 class="font-serif text-xl font-bold text-slate-900 dark:text-white">MS Artifacts</h3>
+                <p class="text-xs mt-1">Handcrafted Gifts Made with Love</p>
+            </div>
+            <div class="flex gap-4 text-lg">
+                <a href="https://wa.me/918902126286" target="_blank" class="hover:text-rose-500"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://instagram.com/msartifacts" target="_blank" class="hover:text-rose-500"><i class="fab fa-instagram"></i></a>
+                <a href="mailto:msartifacts204@gmail.com" class="hover:text-rose-500"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="text-xs text-slate-400">&copy; 2026 MS Artifacts. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 💬 FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/918902126286" target="_blank" class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-emerald-500 text-white rounded-full flex items-center justify-center text-2xl shadow-2xl hover:scale-110 transition-transform">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- 🛒 PRODUCT POPUP (MODAL) -->
+    <div id="product-popup" class="fixed inset-0 bg-black/60 z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="glass max-w-lg w-full rounded-3xl p-6 relative overflow-hidden transform scale-95 transition-transform duration-300">
+            <button onclick="closePopup()" class="absolute top-4 right-4 text-xl hover:text-rose-500"><i class="fas fa-times"></i></button>
+            <img id="popup-img" src="" class="w-full h-48 object-cover rounded-2xl mb-4">
+            <h3 id="popup-title" class="font-serif text-2xl font-bold mb-2"></h3>
+            <p id="popup-desc" class="text-slate-600 dark:text-slate-400 text-sm mb-6"></p>
+            <a id="popup-whatsapp-link" href="" target="_blank" class="block w-full py-3 bg-gradient-to-r from-rose-500 to-amber-500 text-white font-bold rounded-full text-center hover:opacity-95 transition-opacity">
+                Confirm & Order via WhatsApp <i class="fab fa-whatsapp ml-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- 🖼️ IMAGE LIGHTBOX -->
+    <div id="lightbox" class="fixed inset-0 bg-black/90 z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center p-4" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" class="max-w-full max-h-[85vh] rounded-lg transform scale-95 transition-transform duration-300">
+    </div>
+
+    <!-- 🧠 JAVASCRIPT FOR ALL DYNAMIC FEATURES -->
+    <script>
+        // ⚡ Loading Screen
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.classList.add('opacity-0');
+            setTimeout(() => loader.remove(), 500);
+        });
+
+        // 📊 Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + '%';
+        });
+
+        // 🎞️ Auto Image Slider
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        setInterval(() => {
+            slides[currentSlide].classList.replace('opacity-100', 'opacity-0');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.replace('opacity-0', 'opacity-100');
+        }, 4000);
+
+        // 🌙 Premium Dark Mode Functionality
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        
+        // System preference default check
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+
+        darkModeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // 🍔 Mobile Menu Hamburger Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', toggleMenu);
+        
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+        }
+
+        // 🔍 Live Product Search
+        const searchInput = document.getElementById('search-input');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            const products = document.querySelectorAll('.product-card');
+            
+            products.forEach(product => {
+                const title = product.getAttribute('data-title');
+                if (title.includes(query)) {
+                    product.style.display = 'flex';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        });
+
+        function toggleSearch() {
+            searchInput.classList.toggle('w-0');
+            searchInput.classList.toggle('opacity-0');
+            if(!searchInput.classList.contains('w-0')) {
+                searchInput.focus();
+            }
+        }
+
+        // 🛒 Add to Cart Counter Action
+        let cartCount = 0;
+        function addToCart() {
+            cartCount++;
+            document.getElementById('cart-count').textContent = cartCount;
+            alert('Item added to temporary cart! Click "Buy Now" to finalize order via WhatsApp.');
+        }
+
+        // 🎁 Buy Now Product Popup & Instant WhatsApp Linking
+        const popup = document.getElementById('product-popup');
+        function openPopup(title, description, imgUrl) {
+            document.getElementById('popup-title').textContent = title;
+            document.getElementById('popup-desc').textContent = description;
+            document.getElementById('popup-img').src = imgUrl;
+            
+            // Format WhatsApp URL with text template
+            const message = encodeURIComponent(`Hello MS Artifacts, I want to buy/customize: *${title}*! Please share the details.`);
+            document.getElementById('popup-whatsapp-link').href = `https://wa.me/918902126286?text=${message}`;
+
+            popup.classList.remove('opacity-0', 'pointer-events-none');
+            popup.children[0].classList.remove('scale-95');
+        }
+
+        function closePopup() {
+            popup.classList.add('opacity-0', 'pointer-events-none');
+            popup.children[0].classList.add('scale-95');
+        }
+
+        // 🖼️ Image Lightbox Gallery Click
+        const lightbox = document.getElementById('lightbox');
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            lightbox.classList.remove('opacity-0', 'pointer-events-none');
+            lightbox.children[0].classList.remove('scale-95');
+        }
+        function closeLightbox() {
+            lightbox.classList.add('opacity-0', 'pointer-events-none');
+            lightbox.children[0].classList.add('scale-95');
+        }
+    </script>
+</body>
+</html><section class="py-12 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">OUR HANDCRAFTED</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      
+    <!-- রিল 1 -->
+      <div class="relative overflow-hidden rounded-lg shadow-lg aspect-[9/16] items-center">
+    <iframe src="https://assets.pinterest.com/ext/embed.html?id=31877109858852568" height="714" width="345" frameborder="0" scrolling="no" ></iframe>
+    </div>
+ 
+    <!-- রিল ২ --> 
+      <div class="reative overflow-hidden rounded-lg shadow-lg aspect-[9/16]">
+    <iframe src="https://assets.pinterest.com/ext/embed.html?id=1121888957212108074" height="714" width="345" frameborder="0" scrolling="no" ></iframe>
+        </video>
+      </div>
+
+      <!-- রিল ৩ -->
+      <div class="relative overflow-hidden rounded-lg shadow-lg aspect-[9/16]">
+    <iframe src="https://assets.pinterest.com/ext/embed.html?id=1078330704547019096" height="714" width="345" frameborder="0" scrolling="no" ></iframe>
+      </div>
+
+      <!-- রিল ৪ -->
+      <div class="relative overflow-hidden rounded-lg shadow-lg aspect-[9/16]">
+    <iframe src="https://assets.pinterest.com/ext/embed.html?id=130956301657076054" height="714" width="345" frameborder="0" scrolling="no" ></iframe>
+         </video>
+      </div>
+
+    </div>
+  </div>
+</section>
